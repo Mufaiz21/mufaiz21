@@ -1,14 +1,17 @@
 {
-  "type": "rainbow",
+  "type": "normal",
   "fileName": "profile-neon.svg",
-  "backgroundColor": "#050805",
-  "foregroundColor": "#e6f2d0",
-  "strongColor": "#c6ff00",
-  "weakColor": "#8b9780",
-  "radarColor": "#c6ff00",
+  "backgroundColor": "#020702",
+  "foregroundColor": "#d8ffd8",
+  "strongColor": "#00ff41",
+  "weakColor": "#6f8f6f",
+  "radarColor": "#00ff41",
   "growingAnimation": true,
-  "saturation": "80%",
-  "contribLightness": ["22%", "38%", "48%", "56%", "64%"],
-  "duration": "8s",
-  "hueRatio": -7
+  "contribColors": [
+    "#0a2a0e",
+    "#0f5a1c",
+    "#12902c",
+    "#1fcf40",
+    "#5dff7f"
+  ]
 }

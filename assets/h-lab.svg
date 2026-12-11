@@ -1,9 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="70" viewBox="0 0 1200 70">
-<defs><linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#c6ff00"/><stop offset="1" stop-color="#c6ff00" stop-opacity="0"/></linearGradient>
-<filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<rect width="1200" height="70" rx="12" fill="#050805"/>
-<text x="22" y="44" font-family="'JetBrains Mono','Cascadia Code',Consolas,'Courier New',monospace" font-size="16" fill="#c6ff00" font-weight="700">03</text>
-<text x="62" y="46" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="30" font-weight="900" fill="#fff" letter-spacing="3">THE LAB</text>
-<rect x="6" y="60" width="1188" height="2" fill="url(#ln)"/>
-<rect x="6" y="58" width="80" height="6" rx="3" fill="#c6ff00" filter="url(#gl)"><animate attributeName="x" values="6;1110;6" dur="6s" repeatCount="indefinite"/></rect>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="64" viewBox="0 0 1200 64">
+<rect x="1" y="1" width="1198" height="62" rx="8" fill="#020702" stroke="#00ff41" stroke-opacity=".3"/>
+<rect x="1" y="1" width="5" height="62" rx="2" fill="#00ff41"/>
+<text x="26" y="40" font-family="'JetBrains Mono','Cascadia Code',Consolas,'Courier New',monospace" font-size="20" xml:space="preserve"><tspan fill="#00ff41" opacity=".55">[0x03]</tspan>  <tspan fill="#00ff41" font-weight="700">root@mufaiz21</tspan><tspan fill="#9fb89f">:</tspan><tspan fill="#7ad7ff">~</tspan><tspan fill="#9fb89f">$ </tspan><tspan fill="#f0fff0" font-weight="700">ls ~/lab</tspan><tspan fill="#00ff41"> █<animate attributeName="fill-opacity" values="1;0;1" dur="1s" calcMode="discrete" repeatCount="indefinite"/></tspan></text>
+<text x="1174" y="40" text-anchor="end" font-family="'JetBrains Mono','Cascadia Code',Consolas,'Courier New',monospace" font-size="15" fill="#6f8f6f"># projects</text>
 </svg>

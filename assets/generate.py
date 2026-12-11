@@ -1,7 +1,7 @@
 import random, sys, os
 OUT = sys.argv[1]
 random.seed(21)
-L = "#c6ff00"   # lime accent
+L = "#00ff41"   # matrix green
 FONT = "'Segoe UI','Helvetica Neue',Arial,sans-serif"
 MONO = "'JetBrains Mono','Cascadia Code',Consolas,'Courier New',monospace"
 
@@ -9,115 +9,76 @@ def save(name, s):
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
         f.write(s)
 
-# ───────────────────────── HERO ─────────────────────────
-W, H, HZ = 1200, 460, 300  # width, height, horizon y
-p = []
-p.append(f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
+# ───────────────────────── HERO (matrix rain + typed name) ─────────────────────────
+W, H = 1200, 440
+G = L          # matrix green
+p = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <defs>
-  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#000"/><stop offset="0.75" stop-color="#0b1500"/><stop offset="1" stop-color="#1a2a00"/>
+  <linearGradient id="trail" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="{G}" stop-opacity="0"/>
+    <stop offset="0.75" stop-color="{G}" stop-opacity="0.55"/>
+    <stop offset="0.97" stop-color="{G}" stop-opacity="1"/>
+    <stop offset="1" stop-color="#eaffea" stop-opacity="1"/>
   </linearGradient>
-  <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#f4ffb0"/><stop offset="0.5" stop-color="{L}"/><stop offset="1" stop-color="#3d6b00"/>
-  </linearGradient>
-  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#050a00"/>
-  </linearGradient>
-  <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#000" stop-opacity="1"/><stop offset="0.35" stop-color="#000" stop-opacity="0"/>
-  </linearGradient>
-  <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
-    <stop offset="0" stop-color="{L}" stop-opacity="0.35"/><stop offset="1" stop-color="{L}" stop-opacity="0"/>
+  <radialGradient id="vignette" cx="0.5" cy="0.48" r="0.62">
+    <stop offset="0" stop-color="#000" stop-opacity="0.92"/>
+    <stop offset="0.55" stop-color="#000" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0"/>
   </radialGradient>
-  <filter id="glow" x="-20%" y="-50%" width="140%" height="200%">
-    <feGaussianBlur stdDeviation="6" result="b"/>
-    <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.4" fill="#000" opacity="0.35"/></pattern>
+  <filter id="glow" x="-10%" y="-40%" width="120%" height="180%">
+    <feGaussianBlur stdDeviation="5" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
-  <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
-  <mask id="sunmask">
-    <rect width="{W}" height="{H}" fill="#fff"/>''')
-# synthwave sun stripes (gaps grow toward horizon)
-for i, (y, h) in enumerate([(228, 3), (243, 5), (258, 7), (272, 9), (286, 11)]):
-    p.append(f'    <rect x="0" y="{y}" width="{W}" height="{h}" fill="#000"><animate attributeName="y" values="{y};{y-6};{y}" dur="4s" repeatCount="indefinite"/></rect>')
-p.append('''  </mask>
-  <clipPath id="above"><rect width="1200" height="300"/></clipPath>
+  <clipPath id="typed"><rect x="0" y="0" height="{H}" width="0">
+    <animate attributeName="width" values="{";".join(str(150 + i*47) for i in range(13))};1200" dur="1.6s" begin="0.9s" fill="freeze" calcMode="discrete"/>
+  </rect></clipPath>
 </defs>
 <style>
-  .t{font-family:''' + FONT + ''';font-weight:900;letter-spacing:6px}
-  .m{font-family:''' + MONO + '''}
-  .g1{animation:g1 5s infinite steps(1)}
-  .g2{animation:g2 5s infinite steps(1)}
-  @keyframes g1{0%,88%,100%{transform:translate(0,0);opacity:0}89%{transform:translate(-6px,2px);opacity:.8}91%{transform:translate(5px,-2px);opacity:.8}93%{transform:translate(-3px,0);opacity:.6}95%{opacity:0}}
-  @keyframes g2{0%,88%,100%{transform:translate(0,0);opacity:0}89%{transform:translate(6px,-1px);opacity:.8}91%{transform:translate(-5px,3px);opacity:.8}93%{transform:translate(3px,0);opacity:.6}95%{opacity:0}}
-  .blink{animation:bl 1.2s infinite}
-  @keyframes bl{50%{opacity:0}}
-  .scan{animation:sc 6s linear infinite}
-  @keyframes sc{from{transform:translateY(-40px)}to{transform:translateY(480px)}}
+  .m{{font-family:'JetBrains Mono','Cascadia Code',Consolas,'Courier New',monospace}}
+  .rain text{{font-family:Consolas,'Courier New',monospace;font-size:15px;font-weight:700}}
+  .col{{animation:fall linear infinite}}
+  @keyframes fall{{from{{transform:translateY(-560px)}}to{{transform:translateY({H+40}px)}}}}
+  .cur{{animation:blink 1s steps(1) infinite}} @keyframes blink{{50%{{opacity:0}}}}
+  .flick{{animation:fl 7s infinite}} @keyframes fl{{0%,93%,100%{{opacity:1}}94%{{opacity:.55}}95%{{opacity:1}}97%{{opacity:.75}}}}
+  .fade{{opacity:0;animation:in .6s ease-out forwards}} @keyframes in{{to{{opacity:1}}}}
 </style>
-<rect width="1200" height="460" fill="url(#sky)"/>''')
-# stars
-for _ in range(110):
-    x, y = random.uniform(0, W), random.uniform(0, HZ - 20)
-    r = random.choice([0.6, 0.8, 1, 1.3, 1.8])
-    d = random.uniform(1.5, 5)
-    b = random.uniform(0, 5)
-    o = random.uniform(0.3, 1)
-    c = random.choice(["#fff", "#fff", "#e8ffb0", L])
-    p.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{c}" opacity="{o:.2f}"><animate attributeName="opacity" values="{o:.2f};0.1;{o:.2f}" dur="{d:.1f}s" begin="{b:.1f}s" repeatCount="indefinite"/></circle>')
-# shooting stars
-for b, y0 in [(1, 40), (4.5, 90)]:
-    p.append(f'''<line x1="0" y1="0" x2="-90" y2="-30" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0">
-  <animateTransform attributeName="transform" type="translate" values="{random.randint(500,1100)} {y0};{random.randint(200,500)} {y0+110}" dur="7s" begin="{b}s" repeatCount="indefinite" keyTimes="0;1"/>
-  <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.05;0.12;1" dur="7s" begin="{b}s" repeatCount="indefinite"/>
-</line>''')
-# halo + sun
-p.append(f'<ellipse cx="600" cy="{HZ}" rx="420" ry="230" fill="url(#halo)"/>')
-p.append(f'<g clip-path="url(#above)"><circle cx="600" cy="{HZ}" r="125" fill="url(#sun)" mask="url(#sunmask)" filter="url(#glow)"/></g>')
-# mountains silhouettes
-def ridge(seed, base, amp, col, op):
-    random.seed(seed)
-    pts = [(0, base)]
-    x = 0
-    while x < W:
-        x += random.randint(40, 90)
-        y = base - random.randint(0, amp)
-        if 420 < x < 780: y = base - random.randint(0, amp // 4)
-        pts.append((x, y))
-    pts += [(W, HZ), (0, HZ)]
-    return f'<polygon points="{" ".join(f"{a},{b}" for a,b in pts)}" fill="{col}" opacity="{op}" stroke="{L}" stroke-opacity="0.35" stroke-width="1"/>'
-p.append(ridge(3, HZ, 70, "#0a1200", 1))
-p.append(ridge(9, HZ, 40, "#000", 1))
-random.seed(5)
-# floor
-p.append(f'<rect y="{HZ}" width="{W}" height="{H-HZ}" fill="url(#floor)"/>')
-p.append(f'<line x1="0" y1="{HZ}" x2="{W}" y2="{HZ}" stroke="{L}" stroke-width="2" filter="url(#glow)"/>')
-# vertical grid lines from vanishing point
-for i in range(-14, 15):
-    xb = 600 + i * 110
-    p.append(f'<line x1="600" y1="{HZ}" x2="{xb}" y2="{H+400}" stroke="{L}" stroke-width="1.2" opacity="0.55"/>')
-# moving horizontal lines (perspective): y = HZ + k/(t) ; animate with acceleration
-N = 8
-for i in range(N):
-    p.append(f'<line x1="0" x2="{W}" y1="{HZ}" y2="{HZ}" stroke="{L}" stroke-width="1.4"><animate attributeName="y1" values="{HZ+1};{H+5}" dur="2.4s" begin="-{i*2.4/N:.2f}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.7 0 1 1"/><animate attributeName="y2" values="{HZ+1};{H+5}" dur="2.4s" begin="-{i*2.4/N:.2f}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.7 0 1 1"/><animate attributeName="opacity" values="0.2;1" dur="2.4s" begin="-{i*2.4/N:.2f}s" repeatCount="indefinite"/></line>')
-p.append(f'<rect y="{HZ}" width="{W}" height="{H-HZ}" fill="url(#fade)"/>')
-# title
-p.append(f'''<g text-anchor="middle">
-  <text x="600" y="128" class="t" font-size="92" fill="{L}" opacity=".9" filter="url(#glow)">MUFAIZ BASHIR</text>
-  <text x="600" y="128" class="t g1" font-size="92" fill="#00e5ff">MUFAIZ BASHIR</text>
-  <text x="600" y="128" class="t g2" font-size="92" fill="#ff2bd6">MUFAIZ BASHIR</text>
-  <text x="600" y="128" class="t" font-size="92" fill="#fff">MUFAIZ BASHIR</text>
-  <text x="600" y="172" class="m" font-size="19" fill="{L}" letter-spacing="7" font-weight="700">BLOCKCHAIN  ·  AI SYSTEMS  ·  FULL-STACK</text>
-</g>''')
-# HUD corners + labels
-for x, y, sx, sy in [(24, 24, 1, 1), (1176, 24, -1, 1), (24, 436, 1, -1), (1176, 436, -1, -1)]:
-    p.append(f'<path d="M{x} {y+28*sy} V{y} H{x+28*sx}" fill="none" stroke="{L}" stroke-width="2.5"/>')
-p.append(f'''<g class="m" font-size="12" fill="{L}" opacity=".85">
-  <text x="44" y="46">SYS://MUFAIZ21</text>
-  <text x="1156" y="46" text-anchor="end">BUILD 2026.12</text>
-  <text x="44" y="424"><tspan class="blink">●</tspan> STATUS: SHIPPING</text>
-  <text x="1156" y="424" text-anchor="end">C · C++ · PYTHON · SOLIDITY · TS</text>
+<rect width="{W}" height="{H}" fill="#010401"/>
+<g class="rain">''']
+CHARS = "0123456789ABCDEF<>/{}[]=+*#$%&"
+for c in range(64):
+    x = 6 + c * 18.8
+    n = random.randint(14, 30)
+    text = "".join(random.choice(CHARS) for _ in range(n))
+    tsp = "".join(f'<tspan x="{x:.0f}" dy="18">{ch}</tspan>' for ch in text.replace("&", "＆").replace("<", "‹").replace(">", "›"))
+    dur = random.uniform(4.5, 11)
+    delay = -random.uniform(0, dur)
+    op = random.choice([0.35, 0.5, 0.7, 0.9])
+    p.append(f'<g class="col" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s" opacity="{op}"><text fill="url(#trail)">{tsp}</text></g>')
+p.append(f'''</g>
+<rect width="{W}" height="{H}" fill="url(#vignette)"/>
+<g class="m flick">
+  <text x="150" y="118" font-size="17" fill="{G}" opacity=".85">root@mufaiz21<tspan fill="#9fb89f">:</tspan><tspan fill="#7ad7ff">~</tspan><tspan fill="#9fb89f">$</tspan> <tspan fill="#e8ffe8">./whoami --verbose</tspan></text>
+  <g filter="url(#glow)"><g clip-path="url(#typed)">
+    <text x="150" y="205" font-size="80" font-weight="800" fill="{G}" textLength="604" lengthAdjust="spacingAndGlyphs">MUFAIZ BASHIR</text>
+  </g></g>
+  <rect class="cur" x="150" y="148" width="38" height="66" fill="{G}" opacity="0">
+    <animate attributeName="x" values="{";".join(str(150 + i*47) for i in range(14))}" dur="1.6s" begin="0.9s" fill="freeze" calcMode="discrete"/>
+    <set attributeName="opacity" to="1" begin="0.9s"/>
+  </rect>
+  <g class="fade" style="animation-delay:2.7s" font-size="16">
+    <text x="150" y="262" fill="#9fb89f">&gt; <tspan fill="#e8ffe8">full-stack developer</tspan>  <tspan fill="{G}">//</tspan>  <tspan fill="#e8ffe8">blockchain</tspan>  <tspan fill="{G}">//</tspan>  <tspan fill="#e8ffe8">ai systems</tspan></text>
+    <text x="150" y="292" fill="#9fb89f">&gt; currently building <tspan fill="{G}" font-weight="700">JurisNova</tspan>: AI that cites its sources</text>
+  </g>
 </g>
-<rect class="scan" x="0" y="0" width="1200" height="40" fill="{L}" opacity="0.04"/>
+<rect width="{W}" height="{H}" fill="url(#scan)"/>
+<g class="m" font-size="12" fill="{G}" opacity=".8">
+  <rect x="18" y="18" width="{W-36}" height="{H-36}" fill="none" stroke="{G}" stroke-opacity=".35" stroke-dasharray="2 6"/>
+  <text x="34" y="44">[ SESSION 0x2026 ]</text>
+  <text x="{W-34}" y="44" text-anchor="end">SECURE SHELL · ENCRYPTED</text>
+  <text x="34" y="{H-30}"><tspan class="cur">█</tspan> STATUS: ONLINE</text>
+  <text x="{W-34}" y="{H-30}" text-anchor="end">C · C++ · PYTHON · SOLIDITY · JAVASCRIPT</text>
+</g>
 </svg>''')
 save("hero.svg", "\n".join(p))
 
@@ -149,7 +110,7 @@ t = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="{TW}" height="{TH}" view
 <rect x="1" y="1" width="{TW-2}" height="{TH-2}" rx="14" fill="#07090a" stroke="url(#bd)" stroke-width="2"/>
 <path d="M1 15 a14 14 0 0 1 14 -14 H{TW-15} a14 14 0 0 1 14 14 V44 H1 Z" fill="#111612"/>
 <circle cx="26" cy="23" r="7" fill="#ff5f57"/><circle cx="50" cy="23" r="7" fill="#febc2e"/><circle cx="74" cy="23" r="7" fill="#28c840"/>
-<text x="{TW/2}" y="28" text-anchor="middle" fill="#7d8a70" font-size="13">mufaiz@dev: ~/universe</text>''']
+<text x="{TW/2}" y="28" text-anchor="middle" fill="#7d8a70" font-size="13">root@mufaiz21: ~</text>''']
 step = 0.0
 for i, (k, s) in enumerate(lines):
     y = TOP + i * LH
@@ -159,7 +120,7 @@ for i, (k, s) in enumerate(lines):
     width = len(s) * 9.4 + 40
     t.append(f'<clipPath id="c{i}"><rect x="20" y="{y-20}" height="28" width="0"><animate attributeName="width" from="0" to="{width:.0f}" begin="{step:.2f}s" dur="{dur:.2f}s" fill="freeze"/></rect></clipPath>')
     if cmd:
-        t.append(f'<g clip-path="url(#c{i})"><text x="24" y="{y}"><tspan fill="{L}" font-weight="700">❯</tspan><tspan fill="#00e5ff"> ~ </tspan><tspan fill="#fff">{esc}</tspan></text></g>')
+        t.append(f'<g clip-path="url(#c{i})"><text x="24" y="{y}"><tspan fill="{L}" font-weight="700">❯</tspan><tspan fill="#7ad7ff"> ~ </tspan><tspan fill="#fff">{esc}</tspan></text></g>')
     else:
         # colour the [tag] part
         if esc.startswith("["):
@@ -170,7 +131,7 @@ for i, (k, s) in enumerate(lines):
         t.append(f'<g clip-path="url(#c{i})"><text x="24" y="{y}" xml:space="preserve">{body}</text></g>')
     step += dur + (0.35 if cmd else 0.15)
 yl = TOP + len(lines) * LH
-t.append(f'<g opacity="0"><animate attributeName="opacity" to="1" begin="{step:.2f}s" dur="0.1s" fill="freeze"/><text x="24" y="{yl}"><tspan fill="{L}" font-weight="700">❯</tspan><tspan fill="#00e5ff"> ~ </tspan></text><rect class="cur" x="64" y="{yl-15}" width="10" height="19" fill="{L}" filter="url(#gl)"/></g>')
+t.append(f'<g opacity="0"><animate attributeName="opacity" to="1" begin="{step:.2f}s" dur="0.1s" fill="freeze"/><text x="24" y="{yl}"><tspan fill="{L}" font-weight="700">❯</tspan><tspan fill="#7ad7ff"> ~ </tspan></text><rect class="cur" x="64" y="{yl-15}" width="10" height="19" fill="{L}" filter="url(#gl)"/></g>')
 t.append('</svg>')
 save("terminal.svg", "\n".join(t))
 
@@ -217,34 +178,32 @@ for i, f in enumerate(feats):
 j.append('</svg>')
 save("jurisnova.svg", "\n".join(j))
 
-# ───────────────────────── SECTION HEADERS ─────────────────────────
-def header(fname, num, title):
+# ───────────────────────── SECTION HEADERS (terminal commands) ─────────────────────────
+def header(fname, num, cmd, comment):
     hw = 1200
-    save(fname, f'''<svg xmlns="http://www.w3.org/2000/svg" width="{hw}" height="70" viewBox="0 0 {hw} 70">
-<defs><linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="{L}"/><stop offset="1" stop-color="{L}" stop-opacity="0"/></linearGradient>
-<filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<rect width="{hw}" height="70" rx="12" fill="#050805"/>
-<text x="22" y="44" font-family="{MONO}" font-size="16" fill="{L}" font-weight="700">{num}</text>
-<text x="62" y="46" font-family="{FONT}" font-size="30" font-weight="900" fill="#fff" letter-spacing="3">{title}</text>
-<rect x="6" y="60" width="{hw-12}" height="2" fill="url(#ln)"/>
-<rect x="6" y="58" width="80" height="6" rx="3" fill="{L}" filter="url(#gl)"><animate attributeName="x" values="6;{hw-90};6" dur="6s" repeatCount="indefinite"/></rect>
+    save(fname, f'''<svg xmlns="http://www.w3.org/2000/svg" width="{hw}" height="64" viewBox="0 0 {hw} 64">
+<rect x="1" y="1" width="{hw-2}" height="62" rx="8" fill="#020702" stroke="{L}" stroke-opacity=".3"/>
+<rect x="1" y="1" width="5" height="62" rx="2" fill="{L}"/>
+<text x="26" y="40" font-family="{MONO}" font-size="20" xml:space="preserve"><tspan fill="{L}" opacity=".55">[{num}]</tspan>  <tspan fill="{L}" font-weight="700">root@mufaiz21</tspan><tspan fill="#9fb89f">:</tspan><tspan fill="#7ad7ff">~</tspan><tspan fill="#9fb89f">$ </tspan><tspan fill="#f0fff0" font-weight="700">{cmd}</tspan><tspan fill="{L}"> █<animate attributeName="fill-opacity" values="1;0;1" dur="1s" calcMode="discrete" repeatCount="indefinite"/></tspan></text>
+<text x="{hw-26}" y="40" text-anchor="end" font-family="{MONO}" font-size="15" fill="#6f8f6f"># {comment}</text>
 </svg>''')
-header("h-about.svg", "01", "WHO AM I")
-header("h-build.svg", "02", "WHAT I'M BUILDING")
-header("h-lab.svg", "03", "THE LAB")
-header("h-stack.svg", "04", "TECH ARSENAL")
-header("h-3d.svg", "05", "CONTRIBUTIONS IN 3D")
-header("h-snake.svg", "06", "THE SNAKE GAME")
+header("h-about.svg", "0x01", "cat about.md", "who I am")
+header("h-build.svg", "0x02", "./jurisnova --status", "what I'm building")
+header("h-lab.svg", "0x03", "ls ~/lab", "projects")
+header("h-stack.svg", "0x04", "cat stack.json", "tech arsenal")
+header("h-3d.svg", "0x05", "git log --graph --3d", "contributions")
+header("h-snake.svg", "0x06", "./snake --eat commits", "snake game")
 
 # ───────────────────────── FOOTER ─────────────────────────
-f = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#0b1500"/></linearGradient>
-<filter id="gl"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<rect width="1200" height="200" rx="18" fill="url(#bg)"/>''']
-for k in range(3):
-    f.append(f'<path fill="none" stroke="{L}" stroke-width="{2-k*0.5}" opacity="{0.9-k*0.25}"><animate attributeName="d" dur="{5+k}s" repeatCount="indefinite" values="M0 {150+k*10} C300 {110+k*10} 900 {190+k*10} 1200 {150+k*10};M0 {150+k*10} C300 {190+k*10} 900 {110+k*10} 1200 {150+k*10};M0 {150+k*10} C300 {110+k*10} 900 {190+k*10} 1200 {150+k*10}"/></path>')
-f.append(f'''<text x="600" y="70" text-anchor="middle" font-family="{FONT}" font-size="30" font-weight="900" fill="#fff" letter-spacing="4">THANKS FOR VISITING</text>
-<text x="600" y="102" text-anchor="middle" font-family="{MONO}" font-size="15" fill="{L}" filter="url(#gl)">&lt;/&gt; built in public · one commit at a time</text>
+save("footer.svg", f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="150" viewBox="0 0 1200 150">
+<defs><pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.4" fill="#000" opacity="0.4"/></pattern>
+<filter id="gl"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect x="1" y="1" width="1198" height="148" rx="10" fill="#020702" stroke="{L}" stroke-opacity=".3"/>
+<g font-family="{MONO}" font-size="18" xml:space="preserve">
+  <text x="36" y="52"><tspan fill="{L}" font-weight="700">root@mufaiz21</tspan><tspan fill="#9fb89f">:</tspan><tspan fill="#7ad7ff">~</tspan><tspan fill="#9fb89f">$ </tspan><tspan fill="#f0fff0" font-weight="700">exit</tspan></text>
+  <text x="36" y="86" fill="#9fb89f">&gt; thanks for visiting. <tspan fill="{L}">built in public, one commit at a time.</tspan></text>
+  <text x="36" y="120" fill="#6f8f6f">&gt; connection closed<tspan fill="{L}" filter="url(#gl)"> █<animate attributeName="fill-opacity" values="1;0;1" dur="1s" calcMode="discrete" repeatCount="indefinite"/></tspan></text>
+</g>
+<rect width="1200" height="150" rx="10" fill="url(#scan)"/>
 </svg>''')
-save("footer.svg", "\n".join(f))
 print("ok")
