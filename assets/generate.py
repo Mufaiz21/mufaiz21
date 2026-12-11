@@ -31,7 +31,7 @@ p = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBo
     <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
   <clipPath id="typed"><rect x="0" y="0" height="{H}" width="0">
-    <animate attributeName="width" values="{";".join(str(150 + i*47) for i in range(13))};1200" dur="1.6s" begin="0.9s" fill="freeze" calcMode="discrete"/>
+    <animate attributeName="width" values="{";".join(str(150 + i*47) for i in range(15))};1200" dur="1.6s" begin="0.9s" fill="freeze" calcMode="discrete"/>
   </rect></clipPath>
 </defs>
 <style>
@@ -60,10 +60,10 @@ p.append(f'''</g>
 <g class="m flick">
   <text x="150" y="118" font-size="17" fill="{G}" opacity=".85">root@mufaiz21<tspan fill="#9fb89f">:</tspan><tspan fill="#7ad7ff">~</tspan><tspan fill="#9fb89f">$</tspan> <tspan fill="#e8ffe8">./whoami --verbose</tspan></text>
   <g filter="url(#glow)"><g clip-path="url(#typed)">
-    <text x="150" y="205" font-size="80" font-weight="800" fill="{G}" textLength="604" lengthAdjust="spacingAndGlyphs">MUFAIZ BASHIR</text>
+    <text x="150" y="205" font-size="80" font-weight="800" fill="{G}" textLength="705" lengthAdjust="spacingAndGlyphs">MUFAIZ UL ISLAM</text>
   </g></g>
   <rect class="cur" x="150" y="148" width="38" height="66" fill="{G}" opacity="0">
-    <animate attributeName="x" values="{";".join(str(150 + i*47) for i in range(14))}" dur="1.6s" begin="0.9s" fill="freeze" calcMode="discrete"/>
+    <animate attributeName="x" values="{";".join(str(150 + i*47) for i in range(16))}" dur="1.6s" begin="0.9s" fill="freeze" calcMode="discrete"/>
     <set attributeName="opacity" to="1" begin="0.9s"/>
   </rect>
   <g class="fade" style="animation-delay:2.7s" font-size="16">
@@ -85,7 +85,7 @@ save("hero.svg", "\n".join(p))
 # ───────────────────────── TERMINAL ─────────────────────────
 lines = [
     ("$", "whoami"),
-    (">", "Mufaiz Bashir: I build systems, then take them apart to see why they work."),
+    (">", "Mufaiz Ul Islam: I build systems, then take them apart to see why they work."),
     ("$", "cat ./mission.txt"),
     (">", "[JurisNova] AI legal research. Every answer cites its source, or says \"I don't know\"."),
     (">", "[Web3]      Blockchain from scratch in C. Smart contracts in Solidity."),

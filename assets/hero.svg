@@ -17,7 +17,7 @@
     <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
   <clipPath id="typed"><rect x="0" y="0" height="440" width="0">
-    <animate attributeName="width" values="150;197;244;291;338;385;432;479;526;573;620;667;714;1200" dur="1.6s" begin="0.9s" fill="freeze" calcMode="discrete"/>
+    <animate attributeName="width" values="150;197;244;291;338;385;432;479;526;573;620;667;714;761;808;1200" dur="1.6s" begin="0.9s" fill="freeze" calcMode="discrete"/>
   </rect></clipPath>
 </defs>
 <style>
@@ -100,10 +100,10 @@
 <g class="m flick">
   <text x="150" y="118" font-size="17" fill="#00ff41" opacity=".85">root@mufaiz21<tspan fill="#9fb89f">:</tspan><tspan fill="#7ad7ff">~</tspan><tspan fill="#9fb89f">$</tspan> <tspan fill="#e8ffe8">./whoami --verbose</tspan></text>
   <g filter="url(#glow)"><g clip-path="url(#typed)">
-    <text x="150" y="205" font-size="80" font-weight="800" fill="#00ff41" textLength="604" lengthAdjust="spacingAndGlyphs">MUFAIZ BASHIR</text>
+    <text x="150" y="205" font-size="80" font-weight="800" fill="#00ff41" textLength="705" lengthAdjust="spacingAndGlyphs">MUFAIZ UL ISLAM</text>
   </g></g>
   <rect class="cur" x="150" y="148" width="38" height="66" fill="#00ff41" opacity="0">
-    <animate attributeName="x" values="150;197;244;291;338;385;432;479;526;573;620;667;714;761" dur="1.6s" begin="0.9s" fill="freeze" calcMode="discrete"/>
+    <animate attributeName="x" values="150;197;244;291;338;385;432;479;526;573;620;667;714;761;808;855" dur="1.6s" begin="0.9s" fill="freeze" calcMode="discrete"/>
     <set attributeName="opacity" to="1" begin="0.9s"/>
   </rect>
   <g class="fade" style="animation-delay:2.7s" font-size="16">
