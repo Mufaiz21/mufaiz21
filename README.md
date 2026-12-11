@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/hero.svg" width="100%" alt="Mufaiz Bashir: Blockchain, AI Systems, Full-Stack"/>
+  <img src="./assets/hero.svg" width="100%" alt="Mufaiz ul islam: Blockchain, AI Systems, Full-Stack"/>
 </p>
 
 <p align="center">
