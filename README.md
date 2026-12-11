@@ -41,6 +41,7 @@
 
 | | Project | What it does | Tech |
 |:-:|---|---|---|
+| 🧮 | **[MX-21 Smart Calculator](https://github.com/Mufaiz21/smart-calculator)** · [▶ live](https://mufaiz21.github.io/smart-calculator/) | A 3D calculator that tilts toward your mouse, with keys that press | `JavaScript` `CSS 3D` |
 | ⛓️ | **Mini Blockchain Simulator** | Transactions, hashes and blocks, built from scratch | `C` `Python` |
 | 🔐 | **SHA256 Hash Visualizer** | Watch SHA256 change with tiny input differences | `Python` `Flask` |
 | 🧠 | **Pointer Playground** | Hands-on memory and pointer manipulation | `C` |
