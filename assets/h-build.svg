@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="70" viewBox="0 0 1200 70">
+<defs><linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#c6ff00"/><stop offset="1" stop-color="#c6ff00" stop-opacity="0"/></linearGradient>
+<filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1200" height="70" rx="12" fill="#050805"/>
+<text x="22" y="44" font-family="'JetBrains Mono','Cascadia Code',Consolas,'Courier New',monospace" font-size="16" fill="#c6ff00" font-weight="700">02</text>
+<text x="62" y="46" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="30" font-weight="900" fill="#fff" letter-spacing="3">WHAT I'M BUILDING</text>
+<rect x="6" y="60" width="1188" height="2" fill="url(#ln)"/>
+<rect x="6" y="58" width="80" height="6" rx="3" fill="#c6ff00" filter="url(#gl)"><animate attributeName="x" values="6;1110;6" dur="6s" repeatCount="indefinite"/></rect>
+</svg>

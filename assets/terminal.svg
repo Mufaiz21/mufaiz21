@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="415" viewBox="0 0 1000 415">
+<defs>
+  <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6ff00"/><stop offset=".5" stop-color="#1f3300"/><stop offset="1" stop-color="#c6ff00"/></linearGradient>
+  <filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<style>
+  text{font-family:'JetBrains Mono','Cascadia Code',Consolas,'Courier New',monospace;font-size:15.5px}
+  .cur{animation:b 1s steps(1) infinite} @keyframes b{50%{opacity:0}}
+</style>
+<rect x="1" y="1" width="998" height="413" rx="14" fill="#07090a" stroke="url(#bd)" stroke-width="2"/>
+<path d="M1 15 a14 14 0 0 1 14 -14 H985 a14 14 0 0 1 14 14 V44 H1 Z" fill="#111612"/>
+<circle cx="26" cy="23" r="7" fill="#ff5f57"/><circle cx="50" cy="23" r="7" fill="#febc2e"/><circle cx="74" cy="23" r="7" fill="#28c840"/>
+<text x="500.0" y="28" text-anchor="middle" fill="#7d8a70" font-size="13">mufaiz@dev: ~/universe</text>
+<clipPath id="c0"><rect x="20" y="58" height="28" width="0"><animate attributeName="width" from="0" to="96" begin="0.00s" dur="0.27s" fill="freeze"/></rect></clipPath>
+<g clip-path="url(#c0)"><text x="24" y="78"><tspan fill="#c6ff00" font-weight="700">❯</tspan><tspan fill="#00e5ff"> ~ </tspan><tspan fill="#fff">whoami</tspan></text></g>
+<clipPath id="c1"><rect x="20" y="85" height="28" width="0"><animate attributeName="width" from="0" to="736" begin="0.62s" dur="0.89s" fill="freeze"/></rect></clipPath>
+<g clip-path="url(#c1)"><text x="24" y="105" xml:space="preserve"><tspan fill="#c9d1c0">Mufaiz Bashir: I build systems, then take them apart to see why they work.</tspan></text></g>
+<clipPath id="c2"><rect x="20" y="112" height="28" width="0"><animate attributeName="width" from="0" to="200" begin="1.66s" dur="0.77s" fill="freeze"/></rect></clipPath>
+<g clip-path="url(#c2)"><text x="24" y="132"><tspan fill="#c6ff00" font-weight="700">❯</tspan><tspan fill="#00e5ff"> ~ </tspan><tspan fill="#fff">cat ./mission.txt</tspan></text></g>
+<clipPath id="c3"><rect x="20" y="139" height="28" width="0"><animate attributeName="width" from="0" to="839" begin="2.77s" dur="1.02s" fill="freeze"/></rect></clipPath>
+<g clip-path="url(#c3)"><text x="24" y="159" xml:space="preserve"><tspan fill="#c6ff00" font-weight="700">[JurisNova]</tspan><tspan fill="#c9d1c0"> AI legal research. Every answer cites its source, or says "I don't know".</tspan></text></g>
+<clipPath id="c4"><rect x="20" y="166" height="28" width="0"><animate attributeName="width" from="0" to="698" begin="3.94s" dur="0.84s" fill="freeze"/></rect></clipPath>
+<g clip-path="url(#c4)"><text x="24" y="186" xml:space="preserve"><tspan fill="#c6ff00" font-weight="700">[Web3]</tspan><tspan fill="#c9d1c0">      Blockchain from scratch in C. Smart contracts in Solidity.</tspan></text></g>
+<clipPath id="c5"><rect x="20" y="193" height="28" width="0"><animate attributeName="width" from="0" to="557" begin="4.93s" dur="0.66s" fill="freeze"/></rect></clipPath>
+<g clip-path="url(#c5)"><text x="24" y="213" xml:space="preserve"><tspan fill="#c6ff00" font-weight="700">[Core]</tspan><tspan fill="#c9d1c0">      DSA in C++17. Pointers and memory in raw C.</tspan></text></g>
+<clipPath id="c6"><rect x="20" y="220" height="28" width="0"><animate attributeName="width" from="0" to="190" begin="5.74s" dur="0.72s" fill="freeze"/></rect></clipPath>
+<g clip-path="url(#c6)"><text x="24" y="240"><tspan fill="#c6ff00" font-weight="700">❯</tspan><tspan fill="#00e5ff"> ~ </tspan><tspan fill="#fff">cat ./stack.json</tspan></text></g>
+<clipPath id="c7"><rect x="20" y="247" height="28" width="0"><animate attributeName="width" from="0" to="877" begin="6.81s" dur="1.07s" fill="freeze"/></rect></clipPath>
+<g clip-path="url(#c7)"><text x="24" y="267" xml:space="preserve"><tspan fill="#c9d1c0">{ "web": ["Next.js","TypeScript","Tailwind"], "api": ["FastAPI","PostgreSQL","pgvector"],</tspan></text></g>
+<clipPath id="c8"><rect x="20" y="274" height="28" width="0"><animate attributeName="width" from="0" to="905" begin="8.03s" dur="1.10s" fill="freeze"/></rect></clipPath>
+<g clip-path="url(#c8)"><text x="24" y="294" xml:space="preserve"><tspan fill="#c9d1c0">  "ai": ["RAG","hybrid search","Claude"], "chain": ["Solidity","Remix"], "ops": ["Docker"] }</tspan></text></g>
+<clipPath id="c9"><rect x="20" y="301" height="28" width="0"><animate attributeName="width" from="0" to="143" begin="9.29s" dur="0.49s" fill="freeze"/></rect></clipPath>
+<g clip-path="url(#c9)"><text x="24" y="321"><tspan fill="#c6ff00" font-weight="700">❯</tspan><tspan fill="#00e5ff"> ~ </tspan><tspan fill="#fff">echo $MOTTO</tspan></text></g>
+<clipPath id="c10"><rect x="20" y="328" height="28" width="0"><animate attributeName="width" from="0" to="519" begin="10.13s" dur="0.61s" fill="freeze"/></rect></clipPath>
+<g clip-path="url(#c10)"><text x="24" y="348" xml:space="preserve"><tspan fill="#c9d1c0">Concept-first projects. Never copy-paste tutorials.</tspan></text></g>
+<g opacity="0"><animate attributeName="opacity" to="1" begin="10.89s" dur="0.1s" fill="freeze"/><text x="24" y="375"><tspan fill="#c6ff00" font-weight="700">❯</tspan><tspan fill="#00e5ff"> ~ </tspan></text><rect class="cur" x="64" y="360" width="10" height="19" fill="#c6ff00" filter="url(#gl)"/></g>
+</svg>

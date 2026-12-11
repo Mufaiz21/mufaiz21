@@ -1,107 +1,91 @@
-<!-- ═══════════════ ANIMATED HEADER ═══════════════ -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=260&color=0:000000,50:1a1a1a,100:c6ff00&text=MUFAIZ%20BASHIR&fontColor=c6ff00&fontSize=70&fontAlignY=38&desc=Blockchain%20%E2%80%A2%20AI%20%E2%80%A2%20Full-Stack&descAlignY=60&descSize=20&animation=twinkling" width="100%"/>
+  <img src="./assets/hero.svg" width="100%" alt="Mufaiz Bashir: Blockchain, AI Systems, Full-Stack"/>
 </p>
 
 <p align="center">
   <a href="https://github.com/Mufaiz21">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=26&duration=2800&pause=800&color=C6FF00&center=true&vCenter=true&width=700&lines=Building+Smart+Contracts...+%E2%9B%93%EF%B8%8F;Solving+DSA+Challenges+in+C%2B%2B+%F0%9F%A7%A9;Full-Stack+Developer+%E2%9A%A1;AI+%2B+RAG+Systems+Builder+%F0%9F%A7%A0;Next.js+%E2%80%A2+FastAPI+%E2%80%A2+pgvector;Founder+of+JurisNova+%E2%9A%96%EF%B8%8F" alt="Typing SVG"/>
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&duration=2600&pause=900&color=C6FF00&center=true&vCenter=true&width=760&lines=I+build+AI+that+cites+its+sources.;I+write+blockchains+from+scratch+in+C.;I+break+systems+down+to+understand+them.;Currently+shipping%3A+JurisNova+%E2%9A%96%EF%B8%8F" alt="typing intro"/>
   </a>
 </p>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Mufaiz21&style=for-the-badge&color=c6ff00&labelColor=000000&label=PROFILE+VIEWS" />
-  <img src="https://img.shields.io/github/followers/Mufaiz21?style=for-the-badge&color=c6ff00&labelColor=000000&logo=github" />
+  <img src="https://komarev.com/ghpvc/?username=Mufaiz21&style=for-the-badge&color=c6ff00&labelColor=0b0f08&label=VISITORS" alt="profile views"/>
+  <img src="https://img.shields.io/github/followers/Mufaiz21?style=for-the-badge&color=c6ff00&labelColor=0b0f08&logo=github&logoColor=c6ff00" alt="followers"/>
+  <img src="https://img.shields.io/badge/STATUS-BUILDING-c6ff00?style=for-the-badge&labelColor=0b0f08" alt="status"/>
+  <img src="https://img.shields.io/badge/OPEN_TO-COLLABORATE-c6ff00?style=for-the-badge&labelColor=0b0f08" alt="open to collaborate"/>
 </p>
 
----
+<br/>
 
-<!-- ═══════════════ 3D CONTRIBUTION GRAPH ═══════════════ -->
-<h2 align="center">🧊 My Contributions — in 3D</h2>
+<img src="./assets/h-about.svg" width="100%" alt="01 Who am I"/>
+
 <p align="center">
-  <img src="./profile-3d-contrib/profile-night-rainbow.svg" width="100%" alt="3D contribution graph"/>
+  <img src="./assets/terminal.svg" width="88%" alt="terminal: whoami"/>
 </p>
 
----
+<br/>
 
-## 👨‍💻 About Me
-
-```python
-class Mufaiz:
-    role       = "Full-Stack & AI Developer"
-    building   = "JurisNova — evidence-grounded AI legal research"
-    stack      = ["Next.js", "TypeScript", "FastAPI", "PostgreSQL + pgvector", "Docker"]
-    exploring  = ["Blockchain internals", "Solidity smart contracts", "RAG pipelines"]
-    path       = "Blockchain → DSA in C++ → Low-Level C → Python → Solidity"
-    motto      = "Concept-first projects, not copy-paste tutorials."
-```
-
-I love **breaking systems down** to understand memory, pointers, blockchain mechanics and algorithms.
-
----
-
-## ⚖️ Featured Project
+<img src="./assets/h-build.svg" width="100%" alt="02 What I'm building"/>
 
 <p align="center">
   <a href="https://github.com/Mufaiz21/JurisNova">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=Mufaiz21&repo=JurisNova&theme=chartreuse-dark&bg_color=000000&title_color=c6ff00&icon_color=c6ff00&border_color=c6ff00" />
+    <img src="./assets/jurisnova.svg" width="100%" alt="JurisNova pipeline: question, Next.js, FastAPI, hybrid search, Claude, citation validator"/>
   </a>
 </p>
 
-> **JurisNova** — an AI legal research platform. Hybrid search + RAG with a citation validator, so the AI never answers without evidence.
-> `Next.js` · `FastAPI` · `pgvector` · `Claude` · `Docker`
+<br/>
 
-### 🔬 Lab Projects
+<img src="./assets/h-lab.svg" width="100%" alt="03 The lab"/>
 
-| Project | What it does | Tech |
-| --- | --- | --- |
-| **Mini Blockchain Simulator** | Transactions, hashes and blocks, built from scratch | C / Python |
-| **SHA256 Hash Visualizer** | Watch SHA256 change with tiny input differences | Python + Flask |
-| **Pointer Playground** | Hands-on memory and pointer manipulation | C |
-| **DSA Micro Notebook** | Clean recursion, graph and tree implementations | C++17 |
-| **Solidity Learning Lab** | Build, test and deploy smart contracts on testnets | Solidity / Remix |
+<div align="center">
 
----
+| | Project | What it does | Tech |
+|:-:|---|---|---|
+| ⛓️ | **Mini Blockchain Simulator** | Transactions, hashes and blocks, built from scratch | `C` `Python` |
+| 🔐 | **SHA256 Hash Visualizer** | Watch SHA256 change with tiny input differences | `Python` `Flask` |
+| 🧠 | **Pointer Playground** | Hands-on memory and pointer manipulation | `C` |
+| 🌲 | **DSA Micro Notebook** | Clean recursion, graph and tree implementations | `C++17` |
+| 📜 | **Solidity Learning Lab** | Build, test and deploy smart contracts on testnets | `Solidity` `Remix` |
 
-## 🛠️ Tech Arsenal
+</div>
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=c,cpp,python,solidity,js,ts,html,css&perline=8" /><br/>
-  <img src="https://skillicons.dev/icons?i=react,nextjs,tailwind,fastapi,postgres,docker,git,github,vscode&perline=9" />
-</p>
+<br/>
 
----
+<img src="./assets/h-stack.svg" width="100%" alt="04 Tech arsenal"/>
 
-## 📊 GitHub Stats
+<div align="center">
 
-<p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=Mufaiz21&show_icons=true&include_all_commits=true&count_private=true&hide_border=false&bg_color=000000&title_color=c6ff00&icon_color=c6ff00&text_color=ffffff&border_color=c6ff00&ring_color=c6ff00" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Mufaiz21&layout=compact&bg_color=000000&title_color=c6ff00&text_color=ffffff&border_color=c6ff00" />
-</p>
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=Mufaiz21&background=000000&border=C6FF00&ring=C6FF00&fire=C6FF00&currStreakLabel=C6FF00&sideLabels=FFFFFF&dates=AAAAAA&currStreakNum=FFFFFF&sideNums=FFFFFF" />
-</p>
+| Languages | Web | Backend & Data | Web3 & Tools |
+|:-:|:-:|:-:|:-:|
+| <img src="https://skillicons.dev/icons?i=c,cpp,python,ts,js&perline=3" /> | <img src="https://skillicons.dev/icons?i=nextjs,react,tailwind,html,css&perline=3" /> | <img src="https://skillicons.dev/icons?i=fastapi,postgres,docker,flask&perline=2" /> | <img src="https://skillicons.dev/icons?i=solidity,ethereum,git,github,vscode&perline=3" /> |
+
+</div>
+
+<br/>
+
+<img src="./assets/h-3d.svg" width="100%" alt="05 Contributions in 3D"/>
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Mufaiz21&bg_color=000000&color=ffffff&line=c6ff00&point=ffffff&area=true&area_color=c6ff00&hide_border=false&border_color=c6ff00" width="100%"/>
+  <img src="./profile-3d-contrib/profile-lime.svg" width="100%" alt="3D contribution graph"/>
 </p>
 
-<h3 align="center">🏆 Trophies</h3>
 <p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=Mufaiz21&theme=darkhub&no-frame=true&no-bg=true&margin-w=8&column=7" />
+  <img src="https://streak-stats.demolab.com?user=Mufaiz21&background=0B0F08&border=C6FF00&ring=C6FF00&fire=C6FF00&currStreakLabel=C6FF00&sideLabels=FFFFFF&dates=8B9780&currStreakNum=FFFFFF&sideNums=FFFFFF&stroke=C6FF00" width="70%" alt="streak"/>
 </p>
 
----
+<br/>
 
-<!-- ═══════════════ SNAKE ═══════════════ -->
-<h2 align="center">🐍 Watch My Contributions Get Eaten</h2>
+<img src="./assets/h-snake.svg" width="100%" alt="06 The snake game"/>
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mufaiz21/Mufaiz21/output/github-snake-dark.svg" />
-    <img src="https://raw.githubusercontent.com/Mufaiz21/Mufaiz21/output/github-snake.svg" alt="snake" />
+    <img src="https://raw.githubusercontent.com/Mufaiz21/Mufaiz21/output/github-snake.svg" width="100%" alt="snake eating contributions" />
   </picture>
 </p>
 
+<br/>
+
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=140&color=0:c6ff00,50:1a1a1a,100:000000&section=footer" width="100%"/>
+  <img src="./assets/footer.svg" width="100%" alt="Thanks for visiting"/>
 </p>
