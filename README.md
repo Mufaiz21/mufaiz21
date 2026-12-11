@@ -66,7 +66,7 @@
 <img src="./assets/h-3d.svg" width="100%" alt="05 Contributions in 3D"/>
 
 <p align="center">
-  <img src="./profile-3d-contrib/profile-lime.svg" width="100%" alt="3D contribution graph"/>
+  <img src="./profile-3d-contrib/profile-neon.svg" width="100%" alt="3D contribution graph"/>
 </p>
 
 <p align="center">
